@@ -13,6 +13,7 @@ uv = "latest"
 # Coding Assistants
 codex = "0.167" # pinned: 0.168+ asks approval for forced rm in T3 (t3code#37298)
 claude-code = "latest"
+antigravity-cli = "latest"
 # cursor-cli = "latest"
 grok = "latest"
 "npm:@opencode/cli" = { version = "latest", bun_args = "--trust" }
@@ -73,7 +74,7 @@ yt-dlp = "latest"
 [settings]
 experimental = true
 minimum_release_age = "24h" # default
-minimum_release_age_excludes = ["codex", "claude-code", "npm:@opencode/cli", "npm:@earendil-works/pi-coding-agent", "npm:t3", "npm:cht-desk-cli"]
+minimum_release_age_excludes = ["codex", "claude-code", "antigravity-cli", "npm:@opencode/cli", "npm:@earendil-works/pi-coding-agent", "npm:t3", "npm:cht-desk-cli"]
 tool_update.global_auto = true
 self_update.auto = true
 
