@@ -9,6 +9,7 @@
     # programs
     ./programs/aicommit2.nix
     ./programs/docker.nix
+    ../jaehong21/programs/hammerspoon.nix # shared with mac1
     ./programs/git.nix
     ./programs/homebrew.nix
     ./programs/kubernetes.nix
