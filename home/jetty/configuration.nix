@@ -53,6 +53,7 @@
   home.sessionPath = [
     "${config.home.homeDirectory}/bin"
     "${config.home.homeDirectory}/.local/bin"
+    "${config.home.homeDirectory}/.local/share/cht-desk-cli-site/bin"
   ];
 
   # Let Home Manager install/manage the `home-manager` command.
