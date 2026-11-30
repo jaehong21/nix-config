@@ -55,7 +55,6 @@ supabase = "latest"
 television = "latest"
 yt-dlp = "latest"
 
-"github:channel-io/cht-desk-cli" = "latest"
 "github:neurosnap/zmx" = "latest"
 "npm:agent-slack" = "latest"
 "npm:cf" = "latest"
