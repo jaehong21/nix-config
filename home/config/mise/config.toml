@@ -73,7 +73,8 @@ yt-dlp = "latest"
 [settings]
 experimental = true
 minimum_release_age = "24h" # default
-minimum_release_age_excludes = ["codex", "claude-code", "antigravity-cli", "npm:@opencode/cli", "npm:@earendil-works/pi-coding-agent", "npm:t3", "npm:cht-desk-cli"]
+minimum_release_age_excludes = ["codex", "claude-code", "antigravity-cli", "npm:@opencode/cli", "npm:t3"]
+trusted_config_paths = ["~/repos/github.com/channel-io", "~/repos/github.com/jaehong21", "~/repos/git.jaehong21.com"]
 tool_update.global_auto = true
 self_update.auto = true
 
