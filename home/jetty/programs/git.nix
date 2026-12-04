@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, ... }:
 
 {
   programs.lazygit = {
@@ -77,4 +77,31 @@
       };
     };
   };
+
+  # GUI apps such as Capy search /opt/homebrew/bin, not ~/.nix-profile/bin.
+  # Keep a Homebrew-prefix symlink to the Nix gh when the directory is writable.
+  home.activation.linkGhForGuiApps = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    brewBin="/opt/homebrew/bin"
+    dest="$brewBin/gh"
+    src="${config.programs.gh.package}/bin/gh"
+    if [ -d "$brewBin" ] && [ -w "$brewBin" ]; then
+      if [ -e "$dest" ] || [ -L "$dest" ]; then
+        if [ -L "$dest" ]; then
+          current="$(readlink "$dest")"
+          case "$current" in
+            /nix/store/*-gh-*/bin/gh)
+              $DRY_RUN_CMD ln -sfn $VERBOSE_ARG "$src" "$dest"
+              ;;
+            *)
+              echo "Skipping $dest: existing symlink is not nix gh ($current)" >&2
+              ;;
+          esac
+        else
+          echo "Skipping $dest: exists and is not a symlink" >&2
+        fi
+      else
+        $DRY_RUN_CMD ln -sfn $VERBOSE_ARG "$src" "$dest"
+      fi
+    fi
+  '';
 }
