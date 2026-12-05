@@ -43,6 +43,10 @@
         prune = true;
       };
 
+      ghq = {
+        root = "${config.home.homeDirectory}/repos";
+      };
+
       # Keep Keychain access tied to Apple Git across Nix Git upgrades.
       credential."https://git.jaehong21.com".helper = [
         "" # Clear inherited helpers before selecting the stable executable.

@@ -17,6 +17,7 @@
     forgejo-runner
     fx
     gallery-dl
+    ghq
     google-cloud-sdk
     grpcurl
     helix
