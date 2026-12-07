@@ -10,7 +10,7 @@ pipx = "latest"
 uv = "latest"
 
 # Coding Assistants
-codex = "0.167" # pinned: 0.168+ asks approval for forced rm in T3 (t3code#37298)
+codex = "latest"
 claude-code = "latest"
 antigravity-cli = "latest"
 # cursor-cli = "latest"
@@ -53,6 +53,7 @@ rclone = "latest"
 restic = "latest"
 supabase = "latest"
 television = "latest"
+vercel = "latest"
 yt-dlp = "latest"
 
 "github:neurosnap/zmx" = "latest"
