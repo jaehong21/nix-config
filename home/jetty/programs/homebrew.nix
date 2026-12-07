@@ -9,6 +9,9 @@
     brew "create-dmg"
     brew "wireguard-tools" # wg, wg-quick (+ wireguard-go); coexists with NetworkExtension VPNs
 
+    cask "tinycast"
+    cask "orbstack"
+    cask "hammerspoon"
     # cask "codex"
     # cask "claude-code"
     cask "steipete/tap/codexbar"
