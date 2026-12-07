@@ -70,6 +70,7 @@ in
 
     secrets = {
       "k3s/token" = { };
+      "wireguard/oracle2/private_key" = { };
     };
   };
 
@@ -126,6 +127,35 @@ in
     enable = true;
   };
 
+  networking.wireguard.interfaces.wg0 = {
+    ips = [
+      "10.77.0.12/24"
+      "fd77::12/64"
+    ];
+    listenPort = 51820;
+    privateKeyFile = config.sops.secrets."wireguard/oracle2/private_key".path;
+    peers = [
+      {
+        name = "mac1";
+        publicKey = "X5jb9ecKpPwx5tPeDUNosuDxRVQ76o/9zJOFzL9H7hM=";
+        allowedIPs = [
+          "10.77.0.31/32"
+          "fd77::31/128"
+        ];
+      }
+      {
+        name = "mac2";
+        publicKey = "0RY3vuQZ+3Eq7AuSPGPC4etkvD5HAw/ErwwrFu8gxyg=";
+        allowedIPs = [
+          "10.77.0.32/32"
+          "fd77::32/128"
+        ];
+      }
+    ];
+  };
+  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
+
   # docker
   virtualisation.docker.enable = true;
   virtualisation.docker.package = pkgs.docker_28_5_1;
@@ -142,8 +172,14 @@ in
 
   # MagicDNS can become available after tailscaled has started.
   systemd.services.haproxy = {
-    wants = [ "network-online.target" "tailscaled.service" ];
-    after = [ "network-online.target" "tailscaled.service" ];
+    wants = [
+      "network-online.target"
+      "tailscaled.service"
+    ];
+    after = [
+      "network-online.target"
+      "tailscaled.service"
+    ];
     serviceConfig.RestartSec = "5s";
   };
 
@@ -177,6 +213,7 @@ in
     allowedUDPPorts = [
       config.services.tailscale.port # 41641
       8472 # flannel (vxlan)
+      config.networking.wireguard.interfaces.wg0.listenPort # 51820
     ];
   };
   # networking.firewall.enable = false;

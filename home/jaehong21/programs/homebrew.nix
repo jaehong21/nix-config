@@ -21,6 +21,7 @@
     # cask "cleanmymac-cli"
 
     brew "create-dmg"
+    brew "wireguard-tools"
 
     # cask "codex"
     # cask "claude-code"

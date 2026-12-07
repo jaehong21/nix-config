@@ -20,5 +20,6 @@
     ./programs/nixpkgs.nix
     ./programs/starship.nix
     ./programs/wezterm.nix
+    ./programs/wireguard.nix
   ];
 }
