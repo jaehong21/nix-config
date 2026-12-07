@@ -7,6 +7,7 @@
     tap "steipete/tap"
 
     brew "create-dmg"
+    brew "wireguard-tools" # wg, wg-quick (+ wireguard-go); coexists with NetworkExtension VPNs
 
     # cask "codex"
     # cask "claude-code"
