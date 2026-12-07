@@ -20,6 +20,12 @@
     };
     # Secrets
     sops-nix.url = "github:Mic92/sops-nix";
+
+    # https://www.superlogical.com/rex/docs/linux/installation#nix-and-nixos
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
   };
 
   outputs =

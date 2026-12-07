@@ -37,6 +37,7 @@ in
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
+    inputs.rex.nixosModules.default
   ];
 
   boot = {
@@ -155,6 +156,11 @@ in
   };
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
   boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
+
+  services.rex = {
+    enable = true;
+    user = "jaehong21";
+  };
 
   # docker
   virtualisation.docker.enable = true;
