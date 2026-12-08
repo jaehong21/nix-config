@@ -60,6 +60,7 @@ in
     ./disk-config.nix
     ./openclaw.nix
     inputs.sops-nix.nixosModules.sops
+    ../../modules/hosts/wireguard.nix
   ];
 
   boot = {
@@ -222,6 +223,8 @@ in
   services.tailscale = {
     enable = true;
   };
+
+  jaehong21.wireguard.name = "core1";
 
   # docker
   virtualisation.docker.enable = true;

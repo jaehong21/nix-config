@@ -27,6 +27,7 @@ in
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
+    ../../modules/hosts/wireguard.nix
   ];
 
   boot = {
@@ -114,6 +115,8 @@ in
   services.tailscale = {
     enable = true;
   };
+
+  jaehong21.wireguard.name = "oracle3";
 
   # haproxy
   services.haproxy = {

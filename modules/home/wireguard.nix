@@ -6,10 +6,12 @@
 }:
 
 let
+  mesh = import ../../common/wireguard/nodes.nix;
   hub = {
-    publicKey = "94CFejro7FQvU3o6XtzmLT+338EgM8B0MM1npHQsw2o="; # oracle2
-    endpointSecret = "wireguard/oracle2/endpoint";
+    inherit (mesh.nodes.${mesh.hub}) publicKey;
+    endpointSecret = "wireguard/${mesh.hub}/endpoint";
   };
+  spokeNames = lib.attrNames (lib.filterAttrs (_: node: !(node.server or false)) mesh.nodes);
 
   spoke = config.wireguard.spoke;
   keySecret = "wireguard/${spoke.name}/private_key";
@@ -46,11 +48,17 @@ in
 {
   options.wireguard.spoke = {
     name = lib.mkOption {
-      type = lib.types.str;
-      description = "Spoke name; the private key is read from sops `wireguard/<name>/private_key`.";
+      type = lib.types.enum spokeNames;
+      description = "Spoke name in common/wireguard/nodes.nix; the private key is read from sops `wireguard/<name>/private_key`.";
     };
-    ipv4 = lib.mkOption { type = lib.types.str; };
-    ipv6 = lib.mkOption { type = lib.types.str; };
+    ipv4 = lib.mkOption {
+      type = lib.types.str;
+      default = mesh.nodes.${spoke.name}.ipv4;
+    };
+    ipv6 = lib.mkOption {
+      type = lib.types.str;
+      default = mesh.nodes.${spoke.name}.ipv6;
+    };
   };
 
   config = {

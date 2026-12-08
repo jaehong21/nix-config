@@ -37,6 +37,7 @@ in
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
+    ../../modules/hosts/wireguard.nix
   ];
 
   boot = {
@@ -124,6 +125,8 @@ in
   services.tailscale = {
     enable = true;
   };
+
+  jaehong21.wireguard.name = "oracle1";
 
   virtualisation.docker.enable = true;
   virtualisation.docker.package = pkgs.docker_28_5_1;
