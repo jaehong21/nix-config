@@ -17,6 +17,7 @@
     cask "orbstack"
     cask "hammerspoon"
     cask "iina"
+    cask "betterdisplay"
     cask "scroll-reverser"
     # cask "cleanmymac-cli"
 
