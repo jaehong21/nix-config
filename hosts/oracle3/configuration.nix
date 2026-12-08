@@ -129,10 +129,11 @@ in
     config = builtins.readFile ./haproxy.cfg;
   };
 
-  # MagicDNS can become available after tailscaled has started.
+  # Backup servers are WireGuard IPs, so haproxy starts without DNS; health checks
+  # mark them up once wg0 is connected.
   systemd.services.haproxy = {
-    wants = [ "network-online.target" "tailscaled.service" ];
-    after = [ "network-online.target" "tailscaled.service" ];
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
     serviceConfig.RestartSec = "5s";
   };
 
