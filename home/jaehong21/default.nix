@@ -18,6 +18,7 @@
     ./programs/mole.nix
     ./programs/nh.nix
     ./programs/nixpkgs.nix
+    ./programs/rex.nix
     ./programs/starship.nix
     ./programs/wezterm.nix
     ./programs/wireguard.nix
