@@ -39,6 +39,7 @@ in
     inputs.sops-nix.nixosModules.sops
     inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
+    ../../modules/hosts/trax-db-legacy-ip.nix
   ];
 
   boot = {
