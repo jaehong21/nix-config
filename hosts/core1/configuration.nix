@@ -60,6 +60,7 @@ in
     ./disk-config.nix
     ./openclaw.nix
     inputs.sops-nix.nixosModules.sops
+    inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
   ];
 
@@ -225,6 +226,11 @@ in
   };
 
   jaehong21.wireguard.name = "core1";
+
+  services.rex = {
+    enable = true;
+    user = "jaehong21";
+  };
 
   # docker
   virtualisation.docker.enable = true;

@@ -37,6 +37,7 @@ in
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
+    inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
   ];
 
@@ -127,6 +128,11 @@ in
   };
 
   jaehong21.wireguard.name = "oracle1";
+
+  services.rex = {
+    enable = true;
+    user = "jaehong21";
+  };
 
   virtualisation.docker.enable = true;
   virtualisation.docker.package = pkgs.docker_28_5_1;

@@ -27,6 +27,7 @@ in
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
+    inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
   ];
 
@@ -117,6 +118,11 @@ in
   };
 
   jaehong21.wireguard.name = "oracle3";
+
+  services.rex = {
+    enable = true;
+    user = "jaehong21";
+  };
 
   # haproxy
   services.haproxy = {
