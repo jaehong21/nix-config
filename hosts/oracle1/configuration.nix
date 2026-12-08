@@ -127,6 +127,7 @@ in
   };
 
   jaehong21.wireguard.name = "oracle1";
+  jaehong21.wireguard.trustInterface = true;
 
   services.rex = {
     enable = true;
@@ -184,13 +185,20 @@ in
     enable = true;
     role = "server";
     tokenFile = "${config.sops.secrets."k3s/token".path}";
+    nodeIP = "10.77.0.11"; # WireGuard IP (common/wireguard/nodes.nix)
     serverAddr = "https://k3s.jaehong21.com:6443";
     clusterInit = false; # join existing etcd cluster
     extraFlags = [
       "--tls-san k3s.jaehong21.com"
-      "--flannel-iface tailscale0"
+      "--flannel-iface wg0"
       "--disable servicelb,traefik,local-storage,metrics-server"
     ];
+  };
+
+  # k3s advertises and runs flannel on wg0, so wait until wg0 has its address.
+  systemd.services.k3s = {
+    wants = [ "wireguard-wg0.service" ];
+    after = [ "wireguard-wg0.service" ];
   };
 
   # Open ports in the firewall.

@@ -225,6 +225,7 @@ in
   };
 
   jaehong21.wireguard.name = "core1";
+  jaehong21.wireguard.trustInterface = true;
 
   services.rex = {
     enable = true;
@@ -313,14 +314,21 @@ in
     package = pkgs.k3s_1_35_2;
     role = "server";
     tokenFile = "${config.sops.secrets."k3s/token".path}"; # only enable for etcd cluster
+    nodeIP = "10.77.0.1"; # WireGuard IP (common/wireguard/nodes.nix)
     # NOTE: do not set serverAddr on the cluster-init node (would deadlock trying to join itself)
     # other server nodes (oracle1/2) must set serverAddr = "https://k3s.jaehong21.com:6443"
     clusterInit = true; # use etcd instead of sqlite
     extraFlags = [
       "--tls-san k3s.jaehong21.com"
-      "--flannel-iface tailscale0"
+      "--flannel-iface wg0"
       "--disable servicelb,traefik,local-storage,metrics-server"
     ];
+  };
+
+  # k3s advertises and runs flannel on wg0, so wait until wg0 has its address.
+  systemd.services.k3s = {
+    wants = [ "wireguard-wg0.service" ];
+    after = [ "wireguard-wg0.service" ];
   };
 
   # restic backup
