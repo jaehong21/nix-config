@@ -182,12 +182,11 @@ in
   networking.firewall = {
     checkReversePath = "loose";
     trustedInterfaces = [ "tailscale0" ];
+    # etcd (2379, 2380) is reached only over wg0, a trusted interface.
     allowedTCPPorts = [
       22 # ssh
       80 # http
       443 # https
-      2379 # etcd client
-      2380 # etcd peer
       6443 # k3s api server
       10250 # kubelet metrics
     ];
