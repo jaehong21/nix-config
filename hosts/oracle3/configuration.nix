@@ -111,11 +111,6 @@ in
     };
   };
 
-  # Tailscale VPN
-  services.tailscale = {
-    enable = true;
-  };
-
   jaehong21.wireguard.name = "oracle3";
   jaehong21.wireguard.trustInterface = true;
 
@@ -159,7 +154,6 @@ in
   # Open ports in the firewall.
   networking.firewall = {
     checkReversePath = "loose";
-    trustedInterfaces = [ "tailscale0" ];
     allowedTCPPorts = [
       22 # ssh
       80 # http
@@ -167,7 +161,6 @@ in
       10250 # kubelet metrics
     ];
     allowedUDPPorts = [
-      config.services.tailscale.port # 41641
       8472 # flannel (vxlan)
     ];
   };

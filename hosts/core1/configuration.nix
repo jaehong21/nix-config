@@ -34,24 +34,12 @@ let
         })
         { system = pkgs.stdenv.hostPlatform.system; }).caddy;
   };
-  headscaleOverlay = final: prev: {
-    headscale_0_28_0 =
-      (import
-        (pkgs.fetchFromGitHub {
-          owner = "NixOS";
-          repo = "nixpkgs";
-          rev = "09061f748ee21f68a089cd5d91ec1859cd93d0be";
-          hash = "sha256-nyxxxW1/2ouu9dU0I02ul5pHrmUrE1JVFhfFlmYe3Lw=";
-        })
-        { system = pkgs.stdenv.hostPlatform.system; }).headscale;
-  };
 in
 {
   nixpkgs.overlays = [
     k3sOverlay
     dockerOverlay
     caddyOverlay
-    headscaleOverlay
   ];
 
   imports = [
@@ -167,9 +155,6 @@ in
     # https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/services/web-servers/caddy/default.nix
     # cert is stored at `/var/lib/caddy/.local/share/caddy/certificates/acme-...`
     virtualHosts = {
-      "headscale.jaehong21.com".extraConfig = ''
-        reverse_proxy localhost:8080
-      '';
       "id.jaehong21.com".extraConfig = ''
         reverse_proxy localhost:1411
       '';
@@ -180,48 +165,6 @@ in
       #   reverse_proxy localhost:3001
       # '';
     };
-  };
-
-  services.headscale = {
-    enable = true;
-    package = pkgs.headscale_0_28_0;
-    address = "0.0.0.0";
-    port = 8080;
-    # https://github.com/juanfont/headscale/blob/main/config-example.yaml
-    settings = {
-      server_url = "https://headscale.jaehong21.com";
-      prefixes = {
-        allocation = "random"; # default: "sequential"
-      };
-      dns = {
-        magic_dns = true;
-        base_domain = "ts.net"; # <hostname>.ts.net
-        override_local_dns = true; # default
-        # NOTE: dns.nameservers.global must be set when dns.override_local_dns is true
-        nameservers.global = [
-          "1.1.1.1"
-          "1.0.0.1"
-          "2606:4700:4700::1111"
-          "2606:4700:4700::1001"
-        ];
-        extra_records = [
-          {
-            name = "nas.ts.net";
-            type = "A";
-            value = "192.168.0.9";
-          }
-        ];
-      };
-      database = {
-        type = "sqlite"; # default
-        # sqlite.path = "/var/lib/headscale/db.sqlite";
-      };
-    };
-  };
-
-  # Tailscale VPN
-  services.tailscale = {
-    enable = true;
   };
 
   jaehong21.wireguard.name = "core1";
@@ -348,7 +291,6 @@ in
           "s3.bucket-lookup=path"
         ];
         paths = [
-          "/var/lib/headscale"
           "/var/lib/caddy"
           "/var/lib/rancher/k3s/server/db"
           "/var/lib/pocket-id"
@@ -371,7 +313,6 @@ in
   # Open ports in the firewall.
   networking.firewall = {
     checkReversePath = "loose";
-    trustedInterfaces = [ "tailscale0" ];
     # etcd (2379, 2380) is reached only over wg0, a trusted interface.
     allowedTCPPorts = [
       22 # ssh
@@ -381,7 +322,6 @@ in
       10250 # kubelet metrics
     ];
     allowedUDPPorts = [
-      config.services.tailscale.port # 41641
       8472 # flannel (vxlan)
     ];
   };

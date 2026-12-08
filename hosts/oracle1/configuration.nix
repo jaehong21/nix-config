@@ -121,11 +121,6 @@ in
     };
   };
 
-  # Tailscale VPN
-  services.tailscale = {
-    enable = true;
-  };
-
   jaehong21.wireguard.name = "oracle1";
   jaehong21.wireguard.trustInterface = true;
 
@@ -204,7 +199,6 @@ in
   # Open ports in the firewall.
   networking.firewall = {
     checkReversePath = "loose";
-    trustedInterfaces = [ "tailscale0" ];
     # etcd (2379, 2380) is reached only over wg0, a trusted interface.
     allowedTCPPorts = [
       22 # ssh
@@ -215,7 +209,6 @@ in
     ];
     allowedUDPPorts = [
       34197 # Factorio
-      config.services.tailscale.port # 41641
       8472 # flannel (vxlan)
     ];
   };
