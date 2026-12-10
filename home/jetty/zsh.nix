@@ -52,6 +52,11 @@
     historySubstringSearch.enable = false;
     defaultKeymap = null;
 
+    profileExtra = ''
+      # OrbStack: command-line tools and integration
+      source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+    '';
+
     initContent = lib.mkMerge [
       (lib.mkBefore ''
         # Make repeated `source ~/.zshrc` safe after global aliases have been set.
