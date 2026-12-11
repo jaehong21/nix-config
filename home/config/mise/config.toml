@@ -59,6 +59,7 @@ yt-dlp = "latest"
 "github:neurosnap/zmx" = "latest"
 "npm:agent-slack" = "latest"
 "npm:cf" = "latest"
+"npm:hog" = "latest"
 "npm:kagi-cli" = "latest"
 "npm:playwright" = "latest"
 "pipx:notebook" = "latest" # jupyter notebook
