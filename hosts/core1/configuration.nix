@@ -2,15 +2,15 @@
 
 let
   k3sOverlay = final: prev: {
-    k3s_1_35_2 =
+    k3s_1_36_7 =
       (import
         (pkgs.fetchFromGitHub {
           owner = "NixOS";
           repo = "nixpkgs";
-          rev = "83e29f2b8791f6dec20804382fcd9a666d744c07";
-          hash = "sha256-nex6TL2x1/sVHCyDWcvl1t/dbTedb9bAGC4DLf/pmYk=";
+          rev = "a349d4b3ce421fa2a68b233bf13609665ebf0884";
+          hash = "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=";
         })
-        { system = pkgs.stdenv.hostPlatform.system; }).k3s;
+        { system = pkgs.stdenv.hostPlatform.system; }).k3s_1_36;
   };
   dockerOverlay = final: prev: {
     docker_28_5_1 =
@@ -255,7 +255,7 @@ in
   # k3s server
   services.k3s = {
     enable = true;
-    package = pkgs.k3s_1_35_2;
+    package = pkgs.k3s_1_36_7;
     role = "server";
     tokenFile = "${config.sops.secrets."k3s/token".path}"; # only enable for etcd cluster
     nodeIP = "10.77.0.1"; # WireGuard IP (common/wireguard/nodes.nix)
