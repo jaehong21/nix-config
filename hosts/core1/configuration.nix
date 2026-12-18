@@ -86,7 +86,6 @@ in
       "restic/password" = { };
       "restic/r2/repository" = { };
       "restic/r2/env" = { };
-      "postgres/core1/env" = { };
       "pocket_id/core1/env" = { };
     };
   };
@@ -190,21 +189,6 @@ in
   virtualisation.oci-containers = {
     backend = "docker";
     containers = {
-      postgres = {
-        image = "public.ecr.aws/docker/library/postgres:18.0";
-        ports = [ "5432:5432" ];
-        environment = {
-          TZ = "Asia/Seoul";
-          PGDATA = "/var/lib/postgresql/data";
-          # POSTGRES_USER = "xxx";
-          # POSTGRES_PASSWORD = "xxx";
-          # POSTGRES_DB = "xxx";
-        };
-        environmentFiles = [ "${config.sops.secrets."postgres/core1/env".path}" ];
-        volumes = [
-          "/var/lib/postgresql/18:/var/lib/postgresql/data"
-        ];
-      };
       pocket-id = {
         image = "ghcr.io/pocket-id/pocket-id:v2.14.0";
         ports = [ "1411:1411" ];
