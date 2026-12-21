@@ -46,7 +46,6 @@ in
     ./hardware-configuration.nix
     inputs.disko.nixosModules.disko
     ./disk-config.nix
-    ./openclaw.nix
     inputs.sops-nix.nixosModules.sops
     inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
@@ -157,9 +156,6 @@ in
       "id.jaehong21.com".extraConfig = ''
         reverse_proxy localhost:1411
       '';
-      "hermes.jaehong21.com".extraConfig = ''
-        reverse_proxy 127.0.0.1:9119
-      '';
       # "uptime.jaehong21.com".extraConfig = ''
       #   reverse_proxy localhost:3001
       # '';
@@ -177,14 +173,6 @@ in
   # docker
   virtualisation.docker.enable = true;
   virtualisation.docker.package = pkgs.docker_28_5_1;
-
-  # Temporarily disable both agent services while retaining their data and setup.
-  systemd.services.docker-openclaw.enable = false;
-  systemd.services.docker-hermes.enable = false;
-
-  # Hermes keeps its mutable configuration and runtime state outside Nix.
-  # The official image runs Hermes as UID/GID 10000.
-  systemd.tmpfiles.rules = [ "d /var/lib/hermes 0700 10000 10000 -" ];
 
   virtualisation.oci-containers = {
     backend = "docker";
@@ -205,32 +193,6 @@ in
         volumes = [
           "/var/lib/pocket-id:/app/data"
         ];
-      };
-      hermes = {
-        image = "docker.io/nousresearch/hermes-agent:v0.23.0";
-        autoStart = false;
-        dependsOn = [ "pocket-id" ];
-        cmd = [
-          "gateway"
-          "run"
-        ];
-        ports = [ "127.0.0.1:9119:9119" ];
-        environment = {
-          TZ = "Asia/Seoul";
-          HERMES_DASHBOARD = "1";
-          HERMES_DASHBOARD_HOST = "0.0.0.0";
-          HERMES_DASHBOARD_OIDC_ISSUER = "https://id.jaehong21.com";
-          HERMES_DASHBOARD_OIDC_CLIENT_ID = "hermes-dashboard";
-          HERMES_DASHBOARD_OIDC_SCOPES = "openid profile email";
-          HERMES_DASHBOARD_PUBLIC_URL = "https://hermes.jaehong21.com";
-        };
-        # Trust Caddy's Docker bridge address (172.17.0.1) through
-        # dashboard.trusted_proxies in /var/lib/hermes/config.yaml.
-        volumes = [
-          "/var/lib/hermes:/opt/data"
-        ];
-        # Browser tools (Playwright/Chromium) need a larger shared-memory area.
-        # extraOptions = [ "--shm-size=1g" ];
       };
     };
   };
