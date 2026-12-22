@@ -64,6 +64,7 @@ yt-dlp = "latest"
 "npm:playwright" = "latest"
 "pipx:notebook" = "latest" # jupyter notebook
 
+# "cargo:iphone-cli" = "latest"
 # "cargo:rustlings" = "latest"
 # "github:ViRb3/wgcf" = "2.2.31"
 # "github:steipete/gogcli" = "latest"
