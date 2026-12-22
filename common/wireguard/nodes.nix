@@ -5,7 +5,7 @@
 #
 # IPv4 10.77.0.<family><index>: the tens digit is the node family and the ones digit
 # is the node's number (core .1, oracle .1x, nas .2x, mac .3x, desk .4x, berry .5x,
-# phone .6x).
+# phone .6x, mini .7x).
 # IPv6 uses the same number (fd77::<n>). `site` records where the node lives.
 #
 # Secrets in sops:
@@ -68,6 +68,11 @@
       ipv4 = "10.77.0.61";
       ipv6 = "fd77::61";
       publicKey = "yQYdidFzC2q//c3GOdIiw3sK2CFjKPBeppoTVGCLPDY=";
+    };
+    mini1 = {
+      ipv4 = "10.77.0.71";
+      ipv6 = "fd77::71";
+      publicKey = "HUnpiD5mXpVtTMJQvvW6RCEuRBKddvk6/3IcI0b67go=";
     };
   };
 }

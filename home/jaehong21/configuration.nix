@@ -1,28 +1,7 @@
-{
-  self,
-  inputs,
-  config,
-  ...
-}:
+{ config, ... }:
 
 {
-  imports = [
-    # https://github.com/Mic92/sops-nix?tab=readme-ov-file#use-with-home-manager
-    inputs.sops-nix.homeManagerModules.sops
-    ./default.nix
-  ];
-
-  # For the Home Manager module, keep decrypted secrets on a RAM disk and
-  # symlink them to $HOME/.config/sops-nix/secrets.
-  sops = {
-    # self.outPath is the flake absolute path
-    defaultSopsFile = "${self.outPath}/secrets/encrypted.yaml";
-    defaultSopsFormat = "yaml";
-    # DARWIN_USER_TEMP_DIR can be cleaned after login, breaking the symlink.
-    defaultSecretsMountPoint = "${config.xdg.stateHome}/sops-nix/secrets.d";
-    # should have no passphrase
-    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
-  };
+  imports = [ ./default.nix ];
 
   # Keep the existing Home Manager state version from the archived config.
   # Do not bump this unless intentionally migrating Home Manager state semantics.

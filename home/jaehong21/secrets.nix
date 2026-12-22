@@ -1,6 +1,23 @@
-{ config, ... }:
+{
+  config,
+  inputs,
+  self,
+  ...
+}:
 
 {
+  imports = [ inputs.sops-nix.homeManagerModules.sops ];
+
+  sops = {
+    # self.outPath is the flake absolute path
+    defaultSopsFile = "${self.outPath}/secrets/encrypted.yaml";
+    defaultSopsFormat = "yaml";
+    # DARWIN_USER_TEMP_DIR can be cleaned after login, breaking the symlink.
+    defaultSecretsMountPoint = "${config.xdg.stateHome}/sops-nix/secrets.d";
+    # should have no passphrase
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+  };
+
   sops.secrets = {
     "github/token" = { };
 

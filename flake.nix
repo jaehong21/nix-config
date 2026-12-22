@@ -38,6 +38,18 @@
     }@inputs:
     {
       homeConfigurations = {
+        # Prefer the remote profile over the username-only fallback on mini1.
+        "jaehong21@mini1" = self.homeConfigurations.mini1;
+        "jaehong21@mini1.local" = self.homeConfigurations.mini1;
+        mini1 = home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs { system = "aarch64-darwin"; };
+          extraSpecialArgs = {
+            inherit self inputs;
+            nixConfigDir = "/Users/jaehong21/.config/nix-config";
+          };
+          modules = [ ./home/mini1/configuration.nix ];
+        };
+
         "jetty" = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "aarch64-darwin";
