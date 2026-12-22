@@ -103,7 +103,7 @@
         }
 
         # wezterm
-        [ -f $HOME/.wezterm.zsh ] && source $HOME/.wezterm.zsh
+        # [ -f $HOME/.wezterm.zsh ] && source $HOME/.wezterm.zsh
 
         # tmux
         [ -f $HOME/.tmux.zsh ] && source $HOME/.tmux.zsh
@@ -152,7 +152,7 @@
       # shortcuts
       hb = "hibiscus";
       t = "tmux";
-      we = "wezterm";
+      # we = "wezterm";
 
       # code assistants
       ca = "codex-auth";
