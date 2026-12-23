@@ -14,6 +14,7 @@
     ../jaehong21/programs/lsp.nix
     ../jaehong21/programs/starship.nix
     ../../modules/home/git.nix
+    ../../modules/home/ssh.nix
     ../../modules/home/wireguard.nix
   ];
 
