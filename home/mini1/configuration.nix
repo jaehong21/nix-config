@@ -119,6 +119,8 @@
       shellAliases = {
         cat = "bat";
         n = "nvim";
+        gl = "git pull";
+        oc = "opencode";
         t = "tmux";
         z = "zmx";
         zd = "zmx detach";
