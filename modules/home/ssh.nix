@@ -25,13 +25,13 @@ in
     includes = [ "~/.orbstack/ssh/config" ];
     settings =
       lib.genAttrs
-        (
+        (lib.remove config.wireguard.spoke.name (
           pemHosts
           ++ [
             "mac2"
             "mini1"
           ]
-        )
+        ))
         (
           name:
           let
