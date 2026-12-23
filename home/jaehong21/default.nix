@@ -3,6 +3,7 @@
 {
   imports = [
     ./mise.nix
+    ../../modules/home/opencode.nix
     ./secrets.nix
     ./zsh.nix
 

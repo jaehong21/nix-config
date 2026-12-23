@@ -9,6 +9,7 @@
 {
   imports = [
     ../jaehong21/mise.nix
+    ../../modules/home/opencode.nix
     ../jaehong21/secrets.nix
     ../jaehong21/programs/lsp.nix
     ../jaehong21/programs/starship.nix

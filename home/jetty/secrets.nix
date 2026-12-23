@@ -7,6 +7,7 @@
     "openrouter/api_key" = { };
     "minimax/api_key" = { };
     "groq/api_key" = { };
+    "fireworks/api_key" = { };
     "prism/codex/api_key" = { };
     "prism/openai/api_key" = { };
     "prism/anthropic/api_key" = { };
@@ -26,6 +27,7 @@
     OPENROUTER_API_KEY = "$(cat ${config.sops.secrets."openrouter/api_key".path})";
     MINIMAX_API_KEY = "$(cat ${config.sops.secrets."minimax/api_key".path})";
     GROQ_API_KEY = "$(cat ${config.sops.secrets."groq/api_key".path})";
+    FIREWORKS_API_KEY = "$(cat ${config.sops.secrets."fireworks/api_key".path})";
     PRISM_CODEX_API_KEY = "$(cat ${config.sops.secrets."prism/codex/api_key".path})";
     PRISM_OPENAI_API_KEY = "$(cat ${config.sops.secrets."prism/openai/api_key".path})";
     PRISM_ANTHROPIC_API_KEY = "$(cat ${config.sops.secrets."prism/anthropic/api_key".path})";
