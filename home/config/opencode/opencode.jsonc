@@ -29,6 +29,16 @@
       "settings": {
         "apiKey": "{env:FIREWORKS_API_KEY}"
       },
+      "models": {
+        "auto": {
+          "settings": { "reasoningEffort": "medium" },
+          "variants": [
+            { "id": "low", "settings": { "reasoningEffort": "low" } },
+            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+            { "id": "high", "settings": { "reasoningEffort": "high" } }
+          ]
+        }
+      }
     }
   }
 }
