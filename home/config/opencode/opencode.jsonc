@@ -8,6 +8,7 @@
       },
       "models": {
         "gemma4:26b-mlx": {
+          "disabled": true,
           "variants": [
             {
               "id": "none",
