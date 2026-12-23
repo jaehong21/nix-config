@@ -9,6 +9,7 @@ let
   inherit (import ../../common/wireguard/nodes.nix) nodes;
   pemHosts = [
     "core1"
+    "desk1"
     "oracle1"
     "oracle2"
     "oracle3"

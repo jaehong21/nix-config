@@ -67,3 +67,38 @@ Home Manager updates run `nh home switch -c mini1`.
 WireGuard uses `10.77.0.71/32` and `fd77::71/128`. Apply the mesh changes on
 `oracle2` for the new peer and on `core1`, `oracle1` and `oracle3` for the
 return routes. On mini1, use `wg0 up` and `wg0 status` to check the tunnel.
+
+### desk1 (Omarchy)
+
+Arch packages provide the Nix daemon and the boot-time `wg-quick@wg0` service.
+Home Manager manages the WireGuard configuration and `nh` without taking over
+Omarchy's Bash configuration.
+
+```bash
+sudo pacman -S --needed nix wireguard-tools
+sudo systemctl enable --now nix-daemon.socket
+export NIX_CONFIG="experimental-features = nix-command flakes"
+nix store info --store daemon
+git clone https://github.com/jaehong21/nix-config.git ~/.config/nix-config
+cd ~/.config/nix-config
+```
+
+Provision the same primary SOPS age identity as mac1 at
+`~/.config/sops/age/keys.txt` (mode `0600`) before the first switch.
+The desk1 profile loads `wireguard/desk1/private_key` and
+`wireguard/oracle2/endpoint` from `secrets/encrypted.yaml`.
+
+```bash
+# Bootstrap once from the pinned flake.
+generation=$(nix build --no-link --print-out-paths .#homeConfigurations.desk1.activationPackage)
+"$generation/activate"
+
+# Subsequent switches, from any directory:
+nh home switch
+wg0 status
+```
+
+The switch uses sudo on first install and when the tunnel configuration changes.
+It installs a root-owned `0600` copy in `/etc/wireguard/wg0.conf` so the tunnel
+can start before login. Use the LAN for changes that may interrupt mesh SSH.
+The mesh addresses are `10.77.0.41/32` and `fd77::41/128` via `oracle2`.

@@ -1,7 +1,7 @@
 # WireGuard mesh nodes (public information only).
 #
 # - Servers (`server = true`) connect to each other directly (full mesh).
-# - Other nodes (Macs, NAS, phones) are spokes that only peer with `hub`.
+# - Other nodes are spokes that only peer with `hub`.
 #
 # IPv4 10.77.0.<family><index>: the tens digit is the node family and the ones digit
 # is the node's number (core .1, oracle .1x, nas .2x, mac .3x, desk .4x, berry .5x,
@@ -13,7 +13,7 @@
 #   in the WireGuard app and never leave the device
 # - `wireguard/<name>/endpoint`: every server, as "<public ip>:51820"
 #
-# Non-NixOS nodes keep their own config: Macs use the WireGuard app, nas1 (Synology)
+# Macs use Home Manager, desk1 (Omarchy) uses wg-quick@wg0, nas1 (Synology)
 # runs wireguard-go from /volume1/docker/wireguard, and phones use the WireGuard app.
 {
   hub = "oracle2";
@@ -63,6 +63,12 @@
       ipv4 = "10.77.0.32";
       ipv6 = "fd77::32";
       publicKey = "0RY3vuQZ+3Eq7AuSPGPC4etkvD5HAw/ErwwrFu8gxyg=";
+    };
+    desk1 = {
+      site = "home";
+      ipv4 = "10.77.0.41";
+      ipv6 = "fd77::41";
+      publicKey = "fxinqYjlK1HC7ylBOVATBL+6n543ZWQ6tV0/miPivVI=";
     };
     iphone1 = {
       ipv4 = "10.77.0.61";

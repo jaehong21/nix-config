@@ -38,6 +38,16 @@
     }@inputs:
     {
       homeConfigurations = {
+        "jaehong21@desk1" = self.homeConfigurations.desk1;
+        desk1 = home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs-stable { system = "x86_64-linux"; };
+          extraSpecialArgs = {
+            inherit self inputs;
+            nixConfigDir = "/home/jaehong21/.config/nix-config";
+          };
+          modules = [ ./home/desk1/configuration.nix ];
+        };
+
         # Prefer the remote profile over the username-only fallback on mini1.
         "jaehong21@mini1" = self.homeConfigurations.mini1;
         "jaehong21@mini1.local" = self.homeConfigurations.mini1;
