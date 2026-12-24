@@ -18,7 +18,7 @@
     cask "hammerspoon"
     cask "iina"
     cask "betterdisplay"
-    cask "openlogi"
+    # cask "openlogi"
     cask "scroll-reverser"
     # cask "cleanmymac-cli"
 
