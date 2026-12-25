@@ -28,7 +28,8 @@
     # cask "codex"
     # cask "claude-code"
     cask "steipete/tap/codexbar"
-    cask "voiceink"
+    # cask "voiceink"
+    cask "anomalyco/tap/hex"
     cask "jaehong21/tap/daylite" # auto_updates; no greedy
     # cask "channel-io/tap/cht-desk-cli"
   '';
