@@ -80,6 +80,7 @@ minimum_release_age_excludes = ["codex", "claude-code", "antigravity-cli", "npm:
 trusted_config_paths = ["~/repos/github.com/channel-io", "~/repos/github.com/jaehong21", "~/repos/git.jaehong21.com"]
 tool_update.global_auto = true
 self_update.auto = true
+idiomatic_version_file_enable_tools = ["ruby"]
 
 [settings.npm]
 bun = true
