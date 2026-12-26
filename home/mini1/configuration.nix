@@ -61,6 +61,7 @@
       xh
 
       # Development
+      forgejo-cli
       ghq
       just
       age
