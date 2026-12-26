@@ -1,6 +1,14 @@
 {
   "$schema": "https://opencode.ai/v2/config.json",
   "share": "disabled",
+  "mcp": {
+    "servers": {
+      "aside-computer-use": {
+        "type": "local",
+        "command": ["sh", "-c", "exec ~/.aside/cli/'Aside CLI.app'/Contents/MacOS/aside mcp --computer-use"]
+      }
+    }
+  },
   "providers": {
     "ollama": {
       "settings": {
@@ -27,9 +35,9 @@
       }
     },
     "fireworks-ai": {
-      "settings": {
-        "apiKey": "{env:FIREWORKS_API_KEY}"
-      },
+      // "settings": {
+      //   "apiKey": "{env:FIREWORKS_API_KEY}"
+      // },
       "models": {
         "auto": {
           "settings": { "reasoningEffort": "medium" },
