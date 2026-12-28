@@ -86,3 +86,38 @@ idiomatic_version_file_enable_tools = ["ruby"]
 bun = true
 [settings.pipx]
 uvx = true
+
+[settings.skills]
+global_dirs = [".agents/skills"]
+auto_sync = true
+prune = true
+
+[skills.agent-slack]
+source = "github:stablyai/agent-slack"
+path = "skills/agent-slack"
+version = "latest"
+
+[skills.hex]
+source = "github:anomalyco/hex"
+path = "skills/hex"
+version = "latest"
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+path = "skills/gh-stack"
+version = "latest"
+
+[skills.reverse-engineer-anything]
+source = "github:morluto/rea"
+path = ".agents/skills/reverse-engineer-anything"
+ref = "main"
+
+[skills.stack-diagram]
+source = "github:caru-ini/stack-diagram"
+path = "skills/stack-diagram"
+version = "latest"
+
+[skills.unslop]
+source = "github:heydamir/unslop"
+path = "skills/unslop"
+ref = "main"
