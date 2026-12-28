@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 
 let
-  version = "0.96.5";
-  digest = "sha256:430510d9e6d54c486528ad20423ddd99d201c17d7965e7876dd435a42632d043";
+  version = "0.96.9";
+  digest = "sha256:6a2c73b81f05a9b872e0e27ae68298e40848f9443f235b8bad57d384363c3cef";
   # Keep the Electron sandbox profile in sync with the image.
   seccomp = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/openbot-hub/openbot/v${version}/docker/seccomp.json";
