@@ -1,5 +1,5 @@
 -- Rex configuration (https://www.superlogical.com/rex/docs/customize/config)
--- Linked to ~/.config/rex/init.lua by home/jaehong21/programs/rex.nix.
+-- Linked to ~/.config/rex/init.lua by home/mac1/programs/rex.nix.
 -- Rex does not watch this file: run `rex config check` and `rex config reload` after editing.
 
 local TERM = "com.superlogical.terminal"

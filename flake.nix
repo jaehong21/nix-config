@@ -38,6 +38,7 @@
     }@inputs:
     {
       homeConfigurations = {
+        # Aliases so bare `nh home switch` resolves by username@hostname.
         "jaehong21@desk1" = self.homeConfigurations.desk1;
         desk1 = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs-stable { system = "x86_64-linux"; };
@@ -48,7 +49,6 @@
           modules = [ ./home/desk1/configuration.nix ];
         };
 
-        # Prefer the remote profile over the username-only fallback on mini1.
         "jaehong21@mini1" = self.homeConfigurations.mini1;
         "jaehong21@mini1.local" = self.homeConfigurations.mini1;
         mini1 = home-manager.lib.homeManagerConfiguration {
@@ -60,21 +60,8 @@
           modules = [ ./home/mini1/configuration.nix ];
         };
 
-        "jetty" = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs {
-            system = "aarch64-darwin";
-            config.allowUnfree = true;
-          };
-          extraSpecialArgs = {
-            inherit self inputs;
-            nixConfigDir = "/Users/jetty/.config/nix-config";
-          };
-          modules = [
-            ./home/jetty/configuration.nix
-          ];
-        };
-
-        "jaehong21" = home-manager.lib.homeManagerConfiguration {
+        "jaehong21@mac1" = self.homeConfigurations.mac1;
+        mac1 = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "aarch64-darwin";
             config.allowUnfree = true;
@@ -84,7 +71,7 @@
             nixConfigDir = "/Users/jaehong21/.config/nix-config";
           };
           modules = [
-            ./home/jaehong21/configuration.nix
+            ./home/mac1/configuration.nix
           ];
         };
       };

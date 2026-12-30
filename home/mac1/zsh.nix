@@ -136,6 +136,15 @@
           zsh_load_time=$(echo "$zsh_end_time - $zsh_start_time" | bc)
           echo "Zsh startup time: ''${zsh_load_time} seconds"
         fi
+
+        # Resume OpenCode Mini only in the first pane of Rex Quick Terminal.
+        if [[ -o login && -o interactive && -t 0 && -z $ZSH_EXECUTION_STRING && -n $REX_BLOCK && -z $OPENCODE_SESSION_ID ]] &&
+           [[ -d $HOME/Work ]] && (( $+commands[opencode] && $+commands[rex] && $+commands[jq] )) &&
+           rex session inspect "$REX_BLOCK" --json --timeout 2s 2>/dev/null |
+             jq -e --arg block "$REX_BLOCK" '.label == "quick-terminal" and .windows[0].layers[0].blocks[0].block_id == $block' >/dev/null
+        then
+          exec ${config.programs.zsh.shellAliases.ocm} -c
+        fi
       '')
     ];
 
@@ -160,7 +169,7 @@
       cc = "claude --dangerously-skip-permissions";
       co = "codex --yolo";
       oc = "opencode";
-      pi = "pi";
+      ocm = ''/usr/bin/env -C "$HOME/Work" opencode mini'';
 
       # zmx
       z = "zmx";

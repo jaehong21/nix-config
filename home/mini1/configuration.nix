@@ -8,12 +8,12 @@
 
 {
   imports = [
-    ../jaehong21/mise.nix
+    ../mac1/mise.nix
     ../../modules/home/claude-code.nix
     ../../modules/home/opencode.nix
-    ../jaehong21/secrets.nix
-    ../jaehong21/programs/lsp.nix
-    ../jaehong21/programs/starship.nix
+    ../mac1/secrets.nix
+    ../mac1/programs/lsp.nix
+    ../mac1/programs/starship.nix
     ../../modules/home/git.nix
     ../../modules/home/ssh.nix
     ../../modules/home/wireguard.nix

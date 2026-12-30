@@ -18,7 +18,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 <https://github.com/LnL7/nix-darwin>
 
 ```bash
-nix run nix-darwin#darwin-rebuild -- switch --flake . # or `.#jetty`, `<path to flake.nix>#jetty`
+nix run nix-darwin#darwin-rebuild -- switch --flake . # or `.#mac1`, `<path to flake.nix>#mac1`
 darwin-rebuild switch --flake . # if darwin-rebuild installed
 
 # to uninstall
@@ -32,7 +32,7 @@ sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin#darwi
 
 ```bash
 # current path with `flake.nix`
-nix run nixpkgs#home-manager -- switch --flake . # or `#jetty`, `<path to flake.nix>#jetty`
+nix run nixpkgs#home-manager -- switch --flake . # or `#mac1`, `<path to flake.nix>#mac1`
 home-manager switch --flake . # if home-manager installed
 
 # to uninstall

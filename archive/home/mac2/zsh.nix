@@ -164,7 +164,6 @@
       cc = "claude --dangerously-skip-permissions";
       co = "codex --yolo";
       oc = "opencode";
-      pi = "pi";
 
       # zmx
       z = "zmx";

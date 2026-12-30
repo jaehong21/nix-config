@@ -21,17 +21,15 @@
     # cask "openlogi"
     cask "scroll-reverser"
     # cask "cleanmymac-cli"
+    cask "ardia-browser/tap/ardia"
 
     brew "create-dmg"
     brew "wireguard-tools"
 
-    # cask "codex"
-    # cask "claude-code"
-    cask "steipete/tap/codexbar"
+    cask "opencode-desktop"
     # cask "voiceink"
     cask "anomalyco/tap/hex"
     cask "jaehong21/tap/daylite" # auto_updates; no greedy
-    # cask "channel-io/tap/cht-desk-cli"
   '';
 
   # home.activation.brewBundle = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
