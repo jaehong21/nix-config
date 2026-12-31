@@ -25,6 +25,7 @@
     cask "tinycast"
     cask "orbstack"
     cask "scroll-reverser"
+    cask "ardia-browser/tap/ardia"
     brew "wireguard-tools"
   '';
 
@@ -97,7 +98,7 @@
     bat = {
       enable = true;
       config = {
-        pager = "never";
+        paging = "never";
         style = "plain";
       };
     };
