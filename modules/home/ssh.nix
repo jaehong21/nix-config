@@ -16,7 +16,7 @@ let
     "nas1"
   ];
 
-  # Add this SOPS file only after backing up existing PEMs on both Macs.
+  # Keep the existing PEMs available for mini1, nas1 and migration rollback.
   pemFile = ../../secrets/ssh.yaml;
 in
 {
@@ -37,11 +37,28 @@ in
           name:
           let
             usePem = builtins.elem name pemHosts;
+            useMac1Key =
+              config.wireguard.spoke.name == "mac1" && (name == "mini1" || (usePem && name != "nas1"));
           in
           {
             HostName = nodes.${name}.ipv6;
             User = if name == "mac2" then "jetty" else "jaehong21";
-            IdentityFile = if usePem then "~/.ssh/${name}.pem" else "~/.ssh/id_ed25519";
+            IdentityFile =
+              if useMac1Key then
+                "~/.ssh/id_mldsa44_ed25519"
+              else if usePem then
+                "~/.ssh/${name}.pem"
+              else
+                "~/.ssh/id_ed25519";
+          }
+          // lib.optionalAttrs useMac1Key {
+            IdentitiesOnly = true;
+            KexAlgorithms = "mlkem768x25519-sha256";
+            PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+            HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+            UserKnownHostsFile = "${../../common/ssh/known_hosts}";
+            StrictHostKeyChecking = "yes";
+            UpdateHostKeys = false;
           }
           // lib.optionalAttrs usePem { SetEnv.TERM = "xterm-256color"; }
         );

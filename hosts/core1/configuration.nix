@@ -94,7 +94,10 @@ in
     mutableUsers = false;
     users.jaehong21 = {
       isNormalUser = true;
-      openssh.authorizedKeys.keys = [ (builtins.readFile ./id_rsa.pub) ];
+      openssh.authorizedKeys.keys = [
+        (builtins.readFile ./id_rsa.pub)
+        (builtins.readFile ../../common/ssh/mac1.pub)
+      ];
       extraGroups = [
         "networkmanager"
         "wheel"
