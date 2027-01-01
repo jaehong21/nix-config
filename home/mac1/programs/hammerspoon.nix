@@ -6,21 +6,20 @@
     local araso = "com.nyttastudio.inputmethod.Araso"
     -- hs.keycodes.currentSourceID()
 
-    local escapeBind
+    -- Switch to English on a plain Escape while letting the original key event
+    -- reach the focused app. Re-posting Escape from a hotkey callback re-enters
+    -- the same hotkey and loops forever.
+    local escapeTap = hs.eventtap.new({ hs.eventtap.event.types.keyDown }, function(event)
+      if event:getKeyCode() ~= hs.keycodes.map.escape then return false end
 
-    function setEnglish()
-      local source = hs.keycodes.currentSourceID()
-      -- hs.alert.show("Current Keyboard Layout: " .. source)
+      local flags = event:getFlags()
+      if flags.cmd or flags.ctrl or flags.alt or flags.shift then return false end
 
-      if not (source == english) then
+      if hs.keycodes.currentSourceID() ~= english then
         hs.keycodes.currentSourceID(english)
       end
-      escapeBind:disable()
-      hs.eventtap.keyStroke({}, "escape")
-      escapeBind:enable()
-    end
-
-    escapeBind = hs.hotkey.new({}, "escape", setEnglish):enable()
+      return false
+    end):start()
 
     local arasoBind = hs.hotkey.new({ "shift" }, "escape", function()
       hs.keycodes.currentSourceID(araso)
