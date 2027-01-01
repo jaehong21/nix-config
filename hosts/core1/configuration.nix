@@ -44,7 +44,6 @@ in
 
   imports = [
     ./hardware-configuration.nix
-    ./openbot.nix
     inputs.disko.nixosModules.disko
     ./disk-config.nix
     inputs.sops-nix.nixosModules.sops
