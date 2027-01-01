@@ -56,6 +56,7 @@ after = ["graphical-session-pre.target"]
 wanted_by = ["default.target"]
 
 [settings]
+experimental = true # [skills] requires experimental mode
 minimum_release_age_excludes = ["blood"]
 
 [settings.skills]
