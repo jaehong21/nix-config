@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   nixConfigDir,
   pkgs,
   ...
@@ -17,7 +18,14 @@
     username = "jaehong21";
     homeDirectory = "/home/${config.home.username}";
     stateVersion = "26.11";
-    packages = [ pkgs.age ];
+    packages = [ pkgs.age pkgs.ghq ];
+    # Omarchy owns the rest of the global Git configuration.
+    activation.ghqRoot = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p "$HOME/repos"
+      if ! ${pkgs.git}/bin/git config --global --get ghq.root >/dev/null; then
+        run ${pkgs.git}/bin/git config --global ghq.root "$HOME/repos"
+      fi
+    '';
   };
 
   targets.genericLinux = {
