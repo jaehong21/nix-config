@@ -47,7 +47,7 @@
 
   sops = {
     defaultSopsFile = ../../secrets/encrypted.yaml;
-    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys-pq.txt";
   };
   wireguard.spoke.name = "desk1";
 }

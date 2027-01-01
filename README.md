@@ -45,7 +45,7 @@ This remote Mac mini profile assumes Apple silicon, the macOS account
 `jaehong21`, and a checkout at `~/.config/nix-config`. Set the hostname and
 enable Remote Login separately in macOS. Install Homebrew and the standalone
 mise CLI as on mac1. Provision the SOPS age identity at
-`~/.config/sops/age/keys.txt` before the first switch. Git uses the same
+`~/.config/sops/age/keys-pq.txt` (generated with `age-keygen -pq`) before the first switch. Git uses the same
 signing key as mac1, so make it available to GPG before committing.
 
 ```bash
@@ -84,7 +84,7 @@ cd ~/.config/nix-config
 ```
 
 Provision the same primary SOPS age identity as mac1 at
-`~/.config/sops/age/keys.txt` (mode `0600`) before the first switch.
+`~/.config/sops/age/keys-pq.txt` (mode `0600`, generated with `age-keygen -pq`) before the first switch.
 The desk1 profile loads `wireguard/desk1/private_key` and
 `wireguard/oracle2/endpoint` from `secrets/encrypted.yaml`.
 

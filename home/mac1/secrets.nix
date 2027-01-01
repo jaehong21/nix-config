@@ -14,8 +14,8 @@
     defaultSopsFormat = "yaml";
     # DARWIN_USER_TEMP_DIR can be cleaned after login, breaking the symlink.
     defaultSecretsMountPoint = "${config.xdg.stateHome}/sops-nix/secrets.d";
-    # should have no passphrase
-    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+    # Post-quantum hybrid identity (age-keygen -pq); no passphrase.
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys-pq.txt";
   };
 
   sops.secrets = {
@@ -40,6 +40,7 @@
   };
 
   home.sessionVariables = {
+    SOPS_AGE_KEY_FILE = "${config.xdg.configHome}/sops/age/keys-pq.txt";
     # GITHUB_TOKEN = "$(cat ${config.sops.secrets."github/token".path})";
     MISE_GITHUB_TOKEN = "$(cat ${config.sops.secrets."github/token".path})";
     GITHUB_PACKAGES_INSTALL_KEY = "$(cat ${config.sops.secrets."github/token".path})";

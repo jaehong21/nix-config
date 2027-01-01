@@ -66,8 +66,8 @@ in
     defaultSopsFile = "${self.outPath}/secrets/encrypted.yaml";
     defaultSopsFormat = "yaml";
     # should have no passphrase
-    # NOTE: add `key.txt` manually
-    age.keyFile = "/var/lib/sops-nix/key.txt";
+    # NOTE: add `key-pq.txt` manually (age-keygen -pq)
+    age.keyFile = "/var/lib/sops-nix/key-pq.txt";
 
     secrets = {
       "k3s/token" = { };
