@@ -18,7 +18,7 @@
     username = "jaehong21";
     homeDirectory = "/home/${config.home.username}";
     stateVersion = "26.11";
-    packages = [ pkgs.age pkgs.ghq pkgs.sops ];
+    packages = [ pkgs.age pkgs.ghq pkgs.sops pkgs.clang pkgs.lld ];
     sessionVariables.SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
     # Omarchy owns the rest of the global Git configuration.
     activation.ghqRoot = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
