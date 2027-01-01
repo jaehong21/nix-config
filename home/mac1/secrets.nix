@@ -25,18 +25,10 @@
     "minimax/api_key" = { };
     "groq/api_key" = { };
     "fireworks/api_key" = { };
-    "vercel/api_key" = { };
-    "lambda/api_key" = { };
-    "prism/codex/api_key" = { };
-    "prism/openai/api_key" = { };
-    "prism/anthropic/api_key" = { };
 
-    "linear/api_key" = { };
-    "tweek/api_key" = { };
     "umami/api_key" = { };
     "daylite/api_key" = { };
     "daylite/encryption_passphrase" = { };
-    "grafana/account_token" = { };
   };
 
   home.sessionVariables = {
@@ -48,15 +40,7 @@
     MINIMAX_API_KEY = "$(cat ${config.sops.secrets."minimax/api_key".path})";
     GROQ_API_KEY = "$(cat ${config.sops.secrets."groq/api_key".path})";
     FIREWORKS_API_KEY = "$(cat ${config.sops.secrets."fireworks/api_key".path})";
-    VERCEL_AI_GATEWAY_API_KEY = "$(cat ${config.sops.secrets."vercel/api_key".path})";
-    LAMBDA_API_KEY = "$(cat ${config.sops.secrets."lambda/api_key".path})";
-    PRISM_CODEX_API_KEY = "$(cat ${config.sops.secrets."prism/codex/api_key".path})";
-    PRISM_OPENAI_API_KEY = "$(cat ${config.sops.secrets."prism/openai/api_key".path})";
-    PRISM_ANTHROPIC_API_KEY = "$(cat ${config.sops.secrets."prism/anthropic/api_key".path})";
-    LINEAR_API_KEY = "$(cat ${config.sops.secrets."linear/api_key".path})";
-    TWEEK_API_KEY = "$(cat ${config.sops.secrets."tweek/api_key".path})";
     UMAMI_API_KEY = "$(cat ${config.sops.secrets."umami/api_key".path})";
-    GRAFANA_SERVICE_ACCOUNT_TOKEN = "$(cat ${config.sops.secrets."grafana/account_token".path})";
     DAYLITE_API_KEY = "$(cat ${config.sops.secrets."daylite/api_key".path})";
     DAYLITE_ENCRYPTION_PASSPHRASE = "$(cat ${
       config.sops.secrets."daylite/encryption_passphrase".path
