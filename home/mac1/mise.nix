@@ -1,4 +1,4 @@
-{ config, lib, nixConfigDir, ... }:
+{ lib, ... }:
 
 {
   # programs.mise = {
@@ -22,7 +22,6 @@
     fi
   '';
 
-  # Keep the shared configuration editable without re-running Home Manager.
-  xdg.configFile."mise/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink "${nixConfigDir}/home/config/mise/config.toml";
+  # ~/.config/mise/config.toml is linked per host (mac1, mini1) so each
+  # machine keeps its own tool list; see home/<host>/configuration.nix.
 }

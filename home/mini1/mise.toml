@@ -1,0 +1,127 @@
+[tools] # Languages and Runtimes
+node = "lts"
+bun = "1.4"
+go = "1.27"
+python = "3.15"
+rust = { version = "stable", components = "rust-analyzer" }
+
+# Package managers
+pipx = "latest"
+uv = "latest"
+
+# Coding Assistants
+codex = "latest"
+# claude-code = "latest"
+antigravity-cli = "latest"
+# cursor-cli = "latest"
+grok = "latest"
+"npm:@opencode/cli" = { version = "latest", bun_args = "--trust" }
+# "npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:aicommit2" = "latest"
+"npm:skills" = "latest"
+"npm:mcporter" = "latest"
+"npm:t3" = "latest"
+# "npm:@loongphy/codex-auth" = "latest"
+ollama = "latest"
+# "cargo:rikabot" = "latest"
+# "npm:tokscale" = "latest"
+
+# LSPs and formatters
+"npm:vscode-langservers-extracted" = "latest" # html, css, eslint, html, json, markdown
+"pipx:ty" = "latest"
+
+# IaC Tools
+terraform = "1.9.3"
+terragrunt = "latest"
+# pulumi = "latest"
+# ansible = "latest"
+
+# CLI
+flyctl = "latest"
+fnox = "latest"
+git-cliff = "latest"
+goreleaser = "latest"
+hugo = "v0.145.0"
+infisical = "latest"
+k6 = "latest"
+lazydocker = "latest"
+mole = "latest"
+neovim = "0.12"
+pnpm = "latest"
+prek = "latest"
+rclone = "latest"
+restic = "latest"
+supabase = "latest"
+television = "latest"
+vercel = "latest"
+yt-dlp = "latest"
+
+"github:neurosnap/zmx" = "latest"
+"npm:agent-slack" = "latest"
+"npm:cf" = "latest"
+"npm:hog" = "latest"
+"npm:kagi-cli" = "latest"
+"npm:playwright" = "latest"
+"pipx:notebook" = "latest" # jupyter notebook
+
+# "cargo:iphone-cli" = "latest"
+# "cargo:rustlings" = "latest"
+# "github:ViRb3/wgcf" = "2.2.31"
+# "github:steipete/gogcli" = "latest"
+# "npm:fern-api" = "latest"
+# "pipx:modal" = "latest"
+# gradle = "8.5"
+# java = "corretto-21.0.8"
+
+[settings]
+experimental = true
+minimum_release_age = "24h" # default
+minimum_release_age_excludes = [
+  "codex",
+  # "claude-code",
+  "antigravity-cli", "npm:@opencode/cli", "npm:t3",
+]
+trusted_config_paths = ["~/repos/github.com/channel-io", "~/repos/github.com/jaehong21", "~/repos/git.jaehong21.com"]
+tool_update.global_auto = true
+self_update.auto = true
+idiomatic_version_file_enable_tools = ["ruby"]
+
+[settings.npm]
+bun = true
+[settings.pipx]
+uvx = true
+
+[settings.skills]
+global_dirs = [".agents/skills"]
+auto_sync = true
+prune = true
+
+[skills.agent-slack]
+source = "github:stablyai/agent-slack"
+path = "skills/agent-slack"
+version = "latest"
+
+[skills.hex]
+source = "github:anomalyco/hex"
+path = "skills/hex"
+version = "latest"
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+path = "skills/gh-stack"
+version = "latest"
+
+[skills.reverse-engineer-anything]
+source = "github:morluto/rea"
+path = ".agents/skills/reverse-engineer-anything"
+ref = "main"
+
+[skills.stack-diagram]
+source = "github:caru-ini/stack-diagram"
+path = "skills/stack-diagram"
+version = "latest"
+
+[skills.unslop]
+source = "github:heydamir/unslop"
+path = "skills/unslop"
+ref = "main"

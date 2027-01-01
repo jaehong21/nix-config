@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, nixConfigDir, ... }:
 
 {
   imports = [ ./default.nix ];
@@ -20,6 +20,9 @@
 
   # Use ~/.config instead of platform-specific defaults where supported.
   xdg.enable = true;
+  # Keep the mac1 mise configuration editable without re-running Home Manager.
+  xdg.configFile."mise/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${nixConfigDir}/home/mac1/mise.toml";
   # home-manager.backupFileExtension = "bak";
 
   home.sessionVariables = {

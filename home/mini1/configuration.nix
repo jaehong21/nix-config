@@ -71,6 +71,9 @@
   };
 
   xdg.enable = true;
+  # Keep the mini1 mise configuration editable without re-running Home Manager.
+  xdg.configFile."mise/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${nixConfigDir}/home/mini1/mise.toml";
 
   # Homebrew manages the desktop apps.
   targets.darwin.copyApps.enable = false;
