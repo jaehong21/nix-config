@@ -18,7 +18,8 @@
     username = "jaehong21";
     homeDirectory = "/home/${config.home.username}";
     stateVersion = "26.11";
-    packages = [ pkgs.age pkgs.ghq ];
+    packages = [ pkgs.age pkgs.ghq pkgs.sops ];
+    sessionVariables.SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
     # Omarchy owns the rest of the global Git configuration.
     activation.ghqRoot = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run mkdir -p "$HOME/repos"
@@ -27,6 +28,47 @@
       fi
     '';
   };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = false;
+    settings.git_protocol = "https";
+  };
+  programs.ssh.settings."github.com" = {
+    User = "git";
+    IdentityFile = "~/.ssh/github_mac1";
+    IdentitiesOnly = true;
+    StrictHostKeyChecking = "yes";
+    UserKnownHostsFile = "${pkgs.writeText "github-known-hosts" ''
+      github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+    ''}";
+  };
+  # Share the signing identity while leaving Omarchy's Git file writable.
+  xdg.configFile."git/desk1.inc".text =
+    let
+      git = (import ../../modules/home/git.nix { inherit config; }).programs.git;
+    in ''
+      [user]
+        name = ${git.settings.user.name}
+        email = ${git.settings.user.email}
+        signingKey = ${git.signing.key}
+      [gpg]
+        format = ${git.signing.format}
+        program = ${git.signing.signer}
+      [commit]
+        gpgSign = true
+      [tag]
+        gpgSign = true
+      [credential "https://github.com"]
+        helper =
+        helper = !${config.programs.gh.package}/bin/gh auth git-credential
+    '';
+  home.activation.gitIdentity = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    inc="$HOME/.config/git/desk1.inc"
+    if ! ${pkgs.git}/bin/git config --global --fixed-value --get include.path "$inc" >/dev/null; then
+      run ${pkgs.git}/bin/git config --global --add include.path "$inc"
+    fi
+  '';
 
   targets.genericLinux = {
     enable = true;
