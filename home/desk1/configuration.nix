@@ -27,6 +27,9 @@
   xdg.configFile."nix/nix.conf".text = ''
     experimental-features = nix-command flakes
   '';
+  # Keep the desk1 mise bootstrap config editable without re-running Home Manager.
+  xdg.configFile."mise/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${nixConfigDir}/home/desk1/mise.toml";
 
   programs.home-manager.enable = true;
   programs.nh = {

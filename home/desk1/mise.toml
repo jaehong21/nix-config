@@ -1,0 +1,53 @@
+# desk1 (Omarchy) mise bootstrap.
+# Home Manager owns WireGuard, nh and sops-nix; this file covers what is left.
+# Apply with: mise bootstrap --dry-run && mise bootstrap
+# mise itself is the Arch package and Omarchy disables self-update.
+
+[bootstrap.packages]
+# gpu-led-off reads and writes the Palit v2 controller at I2C 0x49.
+"pacman:i2c-tools" = "latest"
+
+[bootstrap.files."~/.local/bin/gpu-led-off"]
+mode = "0755"
+content = '''
+#!/usr/bin/env bash
+# Turn off the RGB LED on Palit/Gainward/Emtek-style NVIDIA GPUs
+# (Palit GPU v2 controller at I2C address 0x49).
+set -u
+
+for attempt in 1 2 3 4 5; do
+  found=0
+  for dev in /dev/i2c-*; do
+    [ -e "$dev" ] || continue
+    [ -r "$dev" ] && [ -w "$dev" ] || continue
+    bus=${dev##*/i2c-}
+    reg0=$(i2cget -y "$bus" 0x49 0x00 2>/dev/null) || continue
+    mode=$(i2cget -y "$bus" 0x49 0xe0 2>/dev/null) || continue
+    [ "$reg0" = "0x00" ] || continue
+    mode_num=$((mode))
+    if [ "$mode_num" -lt 5 ]; then
+      found=1
+      # SetOff(): mode register = 0 (static/off), control register = 0 (off)
+      i2cset -y "$bus" 0x49 0xe0 0x00 || continue
+      i2cset -y "$bus" 0x49 0x60 0x00 || continue
+      i2cset -y "$bus" 0x49 0x6c 0x00 || continue
+      i2cset -y "$bus" 0x49 0x6d 0x00 || continue
+      i2cset -y "$bus" 0x49 0x6e 0x00 || continue
+      echo "GPU LED turned off on /dev/i2c-$bus (addr 0x49)"
+      exit 0
+    fi
+  done
+  [ "$found" -eq 1 ] && exit 1
+  sleep 1
+done
+echo "GPU LED controller (Palit v2 @ 0x49) not found" >&2
+exit 1
+'''
+
+[bootstrap.linux.systemd.units.nvidia-led-off]
+description = "Turn off NVIDIA GPU LED"
+type = "oneshot"
+remain_after_exit = true
+exec_start = "~/.local/bin/gpu-led-off"
+after = ["graphical-session-pre.target"]
+wanted_by = ["default.target"]
