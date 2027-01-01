@@ -7,70 +7,59 @@
 
 let
   inherit (import ../../common/wireguard/nodes.nix) nodes;
-  pemHosts = [
+  localHost = config.wireguard.spoke.name;
+  servers = [
     "core1"
-    "desk1"
     "oracle1"
     "oracle2"
     "oracle3"
+    "desk1"
     "nas1"
   ];
-
-  # Keep the existing PEMs available for mini1, nas1 and migration rollback.
-  pemFile = ../../secrets/ssh.yaml;
+  hosts = servers ++ [
+    "mac1"
+    "mini1"
+  ];
 in
 {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    includes = [ "~/.orbstack/ssh/config" ];
-    settings =
-      lib.genAttrs
-        (lib.remove config.wireguard.spoke.name (
-          pemHosts
-          ++ [
-            "mac2"
-            "mini1"
-          ]
-        ))
-        (
-          name:
-          let
-            usePem = builtins.elem name pemHosts;
-            useMac1Key =
-              config.wireguard.spoke.name == "mac1" && (name == "mini1" || (usePem && name != "nas1"));
-          in
+    includes = lib.optional pkgs.stdenv.hostPlatform.isDarwin "~/.orbstack/ssh/config";
+    settings = lib.genAttrs (lib.remove localHost hosts) (
+      name:
+      {
+        HostName = nodes.${name}.ipv6;
+        User = "jaehong21";
+        IdentitiesOnly = true;
+        UserKnownHostsFile = "${../../common/ssh/known_hosts}";
+        StrictHostKeyChecking = "yes";
+        UpdateHostKeys = false;
+      }
+      // lib.optionalAttrs (builtins.elem name servers) { SetEnv.TERM = "xterm-256color"; }
+      // (
+        if name == "nas1" then
           {
-            HostName = nodes.${name}.ipv6;
-            User = if name == "mac2" then "jetty" else "jaehong21";
-            IdentityFile =
-              if useMac1Key then
-                "~/.ssh/id_mldsa44_ed25519"
-              else if usePem then
-                "~/.ssh/${name}.pem"
-              else
-                "~/.ssh/id_ed25519";
+            IdentityFile = "~/.ssh/nas1.pem";
+            HostKeyAlgorithms = "ssh-ed25519";
           }
-          // lib.optionalAttrs useMac1Key {
-            IdentitiesOnly = true;
+        else
+          {
+            IdentityFile = "~/.ssh/id_mldsa44_ed25519";
             KexAlgorithms = "mlkem768x25519-sha256";
             PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
             HostKeyAlgorithms = "ssh-mldsa44-ed25519";
-            UserKnownHostsFile = "${../../common/ssh/known_hosts}";
-            StrictHostKeyChecking = "yes";
-            UpdateHostKeys = false;
           }
-          // lib.optionalAttrs usePem { SetEnv.TERM = "xterm-256color"; }
-        );
+      )
+    );
   };
 
-  sops.secrets = lib.optionalAttrs (builtins.pathExists pemFile) (
-    lib.genAttrs (map (name: "ssh/${name}") pemHosts) (key: {
-      sopsFile = pemFile;
-      path = "${config.home.homeDirectory}/.ssh/${lib.removePrefix "ssh/" key}.pem";
-      mode = "0600";
-    })
-  );
+  # Synology DSM still uses the shared Ed25519 identity.
+  sops.secrets."ssh/nas1" = {
+    sopsFile = ../../secrets/ssh.yaml;
+    path = "${config.home.homeDirectory}/.ssh/nas1.pem";
+    mode = "0600";
+  };
 
   # Keep device identities local. Never replace an existing key or orphaned public key.
   home.activation.ensureSshIdentity = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

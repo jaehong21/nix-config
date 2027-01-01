@@ -69,8 +69,9 @@ in
     users.jaehong21 = {
       isNormalUser = true;
       openssh.authorizedKeys.keys = [
-        (builtins.readFile ./id_ed25519.pub)
         (builtins.readFile ../../common/ssh/mac1.pub)
+        (builtins.readFile ../../common/ssh/mini1.pub)
+        (builtins.readFile ../../common/ssh/desk1.pub)
       ];
       extraGroups = [
         "networkmanager"

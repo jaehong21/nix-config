@@ -9,6 +9,7 @@
 {
   imports = [
     inputs.sops-nix.homeManagerModules.sops
+    ../../modules/home/ssh.nix
     ../../modules/home/wireguard.nix
   ];
 
