@@ -9,27 +9,25 @@
   # export HOMEBREW_GITHUB_API_TOKEN="$(gh auth token --hostname github.com 2>/dev/null || true)"
   #
   home.file.".config/homebrew/Brewfile".text = ''
-    # tap "channel-io/tap", "git@github.com:channel-io/homebrew-tap.git"
-    tap "steipete/tap"
-    tap "jaehong21/tap"
+    # tap "jaehong21/tap"
 
-    cask "tinycast"
-    cask "orbstack"
+    cask "anomalyco/tap/hex"
+    cask "ardia-browser/tap/ardia"
+    cask "betterdisplay"
+    cask "codexbar"
     cask "hammerspoon"
     cask "iina"
-    cask "betterdisplay"
-    # cask "openlogi"
+    cask "opencode-desktop"
+    cask "orbstack"
     cask "scroll-reverser"
-    # cask "cleanmymac-cli"
-    cask "ardia-browser/tap/ardia"
+    cask "tinycast"
 
     brew "create-dmg"
     brew "wireguard-tools"
 
-    cask "opencode-desktop"
+    # cask "jaehong21/tap/daylite" # auto_updates; no greedy
+    # cask "openlogi"
     # cask "voiceink"
-    cask "anomalyco/tap/hex"
-    cask "jaehong21/tap/daylite" # auto_updates; no greedy
   '';
 
   # home.activation.brewBundle = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
