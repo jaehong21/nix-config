@@ -179,7 +179,9 @@ in
     backend = "docker";
     containers = {
       pocket-id = {
-        image = "ghcr.io/pocket-id/pocket-id:v2.14.0";
+        image = "ghcr.io/pocket-id/pocket-id:v3.6.0";
+        # v3 defaults to UID 65532; keep the existing data owner (jaehong21:users).
+        user = "1000:1000";
         ports = [ "1411:1411" ];
         environment = {
           APP_URL = "https://id.jaehong21.com";
@@ -188,11 +190,12 @@ in
           # ENCRYPTION_KEY = "xxx";
           # default
           # PORT = "1411";
-          # DB_CONNECTION_STRING = "data/pocket-id.db";
+          # DB_CONNECTION_STRING = "data";
         };
         environmentFiles = [ "${config.sops.secrets."pocket_id/core1/env".path}" ];
         volumes = [
           "/var/lib/pocket-id:/app/data"
+          "/var/lib/pocket-id-cache:/app/cache"
         ];
       };
     };
@@ -214,6 +217,9 @@ in
       "--disable servicelb,traefik,local-storage,metrics-server"
     ];
   };
+
+  # Pocket ID v3 needs a writable cache directory (the upgrade tool runs from it).
+  systemd.tmpfiles.rules = [ "d /var/lib/pocket-id-cache 0700 1000 1000 -" ];
 
   # k3s advertises and runs flannel on wg0, so wait until wg0 has its address.
   systemd.services.k3s = {
