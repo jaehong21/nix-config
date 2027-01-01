@@ -6,7 +6,7 @@
   programs.bat = {
     enable = true;
     config = {
-      pager = "never";
+      paging = "never";
       style = "plain";
     };
   };
@@ -137,17 +137,10 @@
           echo "Zsh startup time: ''${zsh_load_time} seconds"
         fi
 
-        # Keep the saved model on resume and respect explicit model choices.
+        # Open OpenCode in ~/Work with the sidebar hidden.
         ocm() {
-          local arg
-          local -a defaults=(--model "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast#low")
-          for arg in "$@"; do
-            case "$arg" in
-              --) break ;;
-              -c|--continue|-s|--session|--session=*|-m|--model|--model=*) defaults=(); break ;;
-            esac
-          done
-          /usr/bin/env -C "$HOME/Work" opencode "''${defaults[@]}" "$@"
+          OPENCODE_CLI_CONFIG_CONTENT='{"session":{"sidebar":"hide"}}' \
+            opencode "$@" "$HOME/Work"
         }
 
         # Resume OpenCode only in the first pane of Rex Quick Terminal.
@@ -156,7 +149,7 @@
            rex session inspect "$REX_BLOCK" --json --timeout 2s 2>/dev/null |
              jq -e --arg block "$REX_BLOCK" '.label == "quick-terminal" and .windows[0].layers[0].blocks[0].block_id == $block' >/dev/null
         then
-          exec /usr/bin/env -C "$HOME/Work" opencode -c
+          exec env OPENCODE_CLI_CONFIG_CONTENT='{"session":{"sidebar":"hide"}}' opencode -c "$HOME/Work"
         fi
       '')
     ];
@@ -178,8 +171,6 @@
 
       # code assistants
       ca = "codex-auth";
-      # claude = "~/.local/bin/claude";
-      cc = "claude --dangerously-skip-permissions";
       co = "codex --yolo";
       oc = "opencode";
 
