@@ -11,14 +11,6 @@
       "effect": "allow"
     }
   ],
-  "mcp": {
-    "servers": {
-      "aside-computer-use": {
-        "type": "local",
-        "command": ["sh", "-c", "exec ~/.aside/cli/'Aside CLI.app'/Contents/MacOS/aside mcp --computer-use"]
-      }
-    }
-  },
   "providers": {
     "ollama": {
       "settings": {
@@ -40,21 +32,6 @@
                 "reasoningEffort": "high"
               }
             }
-          ]
-        }
-      }
-    },
-    "fireworks-ai": {
-      // "settings": {
-      //   "apiKey": "{env:FIREWORKS_API_KEY}"
-      // },
-      "models": {
-        "auto": {
-          "settings": { "reasoningEffort": "medium" },
-          "variants": [
-            { "id": "low", "settings": { "reasoningEffort": "low" } },
-            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
-            { "id": "high", "settings": { "reasoningEffort": "high" } }
           ]
         }
       }
