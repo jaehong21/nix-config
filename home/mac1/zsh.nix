@@ -137,13 +137,26 @@
           echo "Zsh startup time: ''${zsh_load_time} seconds"
         fi
 
-        # Resume OpenCode Mini only in the first pane of Rex Quick Terminal.
+        # Keep the saved model on resume and respect explicit model choices.
+        ocm() {
+          local arg
+          local -a defaults=(--model "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast#low")
+          for arg in "$@"; do
+            case "$arg" in
+              --) break ;;
+              -c|--continue|-s|--session|--session=*|-m|--model|--model=*) defaults=(); break ;;
+            esac
+          done
+          /usr/bin/env -C "$HOME/Work" opencode "''${defaults[@]}" "$@"
+        }
+
+        # Resume OpenCode only in the first pane of Rex Quick Terminal.
         if [[ -o login && -o interactive && -t 0 && -z $ZSH_EXECUTION_STRING && -n $REX_BLOCK && -z $OPENCODE_SESSION_ID ]] &&
            [[ -d $HOME/Work ]] && (( $+commands[opencode] && $+commands[rex] && $+commands[jq] )) &&
            rex session inspect "$REX_BLOCK" --json --timeout 2s 2>/dev/null |
              jq -e --arg block "$REX_BLOCK" '.label == "quick-terminal" and .windows[0].layers[0].blocks[0].block_id == $block' >/dev/null
         then
-          exec ${config.programs.zsh.shellAliases.ocm} -c
+          exec /usr/bin/env -C "$HOME/Work" opencode -c
         fi
       '')
     ];
@@ -169,7 +182,6 @@
       cc = "claude --dangerously-skip-permissions";
       co = "codex --yolo";
       oc = "opencode";
-      ocm = ''/usr/bin/env -C "$HOME/Work" opencode mini'';
 
       # zmx
       z = "zmx";

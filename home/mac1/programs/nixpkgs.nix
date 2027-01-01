@@ -14,7 +14,6 @@
     fd
     ffmpeg
     forgejo-cli
-    forgejo-runner
     fx
     gallery-dl
     ghq
