@@ -3,6 +3,9 @@
 # Apply with: mise bootstrap --dry-run && mise bootstrap
 # mise itself is the Arch package and Omarchy disables self-update.
 
+[tools]
+blood = "latest" # pre-alpha; keep in sync with [skills.blood]
+
 [bootstrap.packages]
 # gpu-led-off reads and writes the Palit v2 controller at I2C 0x49.
 "pacman:i2c-tools" = "latest"
@@ -51,3 +54,16 @@ remain_after_exit = true
 exec_start = "~/.local/bin/gpu-led-off"
 after = ["graphical-session-pre.target"]
 wanted_by = ["default.target"]
+
+[settings]
+minimum_release_age_excludes = ["blood"]
+
+[settings.skills]
+global_dirs = [".agents/skills"]
+auto_sync = true
+prune = true
+
+[skills.blood]
+source = "github:anomalyco/blood"
+path = "skills/blood"
+version = "0.0.30" # match the compiler; skills version "latest" is held back by minimum_release_age

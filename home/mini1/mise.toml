@@ -4,6 +4,7 @@ bun = "1.4"
 go = "1.27"
 python = "3.15"
 rust = { version = "stable", components = "rust-analyzer" }
+blood = "latest" # pre-alpha; keep in sync with [skills.blood]
 
 # Package managers
 pipx = "latest"
@@ -77,6 +78,7 @@ yt-dlp = "latest"
 experimental = true
 minimum_release_age = "24h" # default
 minimum_release_age_excludes = [
+  "blood",
   "codex",
   # "claude-code",
   "antigravity-cli", "npm:@opencode/cli", "npm:t3",
@@ -105,6 +107,11 @@ version = "latest"
 source = "github:anomalyco/hex"
 path = "skills/hex"
 version = "latest"
+
+[skills.blood]
+source = "github:anomalyco/blood"
+path = "skills/blood"
+version = "0.0.30" # match the compiler; skills version "latest" is held back by minimum_release_age
 
 [skills.gh-stack]
 source = "github:github/gh-stack"
