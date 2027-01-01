@@ -39,6 +39,7 @@ in
     inputs.sops-nix.nixosModules.sops
     inputs.rex.nixosModules.default
     ../../modules/hosts/wireguard.nix
+    ../../modules/hosts/vnstat-textfile.nix
   ];
 
   boot = {
@@ -112,9 +113,6 @@ in
     vim
     wget
   ];
-
-  # Enable vnstat
-  services.vnstat.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh = {
