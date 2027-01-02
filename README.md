@@ -102,3 +102,12 @@ The switch uses sudo on first install and when the tunnel configuration changes.
 It installs a root-owned `0600` copy in `/etc/wireguard/wg0.conf` so the tunnel
 can start before login. Use the LAN for changes that may interrupt mesh SSH.
 The mesh addresses are `10.77.0.41/32` and `fd77::41/128` via `oracle2`.
+
+#### T3 Code and OpenBot on multiple monitors
+
+Home Manager wraps the regular T3 Code and OpenBot menu entries on desk1.
+Launching an existing window focuses it on the same monitor or moves it
+to the active workspace when it is on another monitor (including VNC).
+Links, direct AppImage calls, OpenBot X11 and browsers keep their normal behavior.
+If an app install or update replaces its desktop entry, run
+`bash ~/.config/nix-config/home/desk1/launch-here --install` or `nh home switch`.

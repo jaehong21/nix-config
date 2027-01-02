@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -eu
+
+# Keep installer-owned desktop entries writable and retain their URL handlers.
+if [[ ${1:-} == --install ]]; then
+  for name in t3code openbot; do
+    entry="$HOME/.local/share/applications/$name.desktop"
+    [[ -f $entry && ! -L $entry ]] || continue
+    class=$(sed -n 's/^StartupWMClass=//p' "$entry")
+    [[ $class =~ ^[a-zA-Z0-9._-]+$ ]] || continue
+    prefix="Exec=/usr/bin/bash $HOME/.config/nix-config/home/desk1/launch-here $class "
+    if ! grep -qF "$prefix" "$entry"; then
+      sed -i "0,/^Exec=/{s|^Exec=|$prefix|;}" "$entry"
+    fi
+  done
+  exit 0
+fi
+
+class=$1
+shift
+# Explicit links/files must reach the app, even if its window is already open.
+if (( $# > 1 )) || ! current=$(hyprctl -j activeworkspace 2>/dev/null); then
+  exec "$@"
+fi
+
+if ! target=$(hyprctl -j clients | jq -er --arg class "$class" --argjson ws "$current" '
+  map(select(.class == $class and .mapped and (.hidden | not)))
+  | sort_by(.monitor != $ws.monitorID, .workspace.id != $ws.id, .focusHistoryID)
+  | first | select(. != null)
+  | [.address, (if .monitor == $ws.monitorID then "focus" else $ws.id end)]
+  | @tsv'); then
+  exec "$@"
+fi
+
+read -r address destination <<< "$target"
+[[ $address =~ ^0x[0-9a-fA-F]+$ ]] || exec "$@"
+dispatch() {
+  [[ $(hyprctl dispatch "$1") == ok ]]
+}
+if [[ $destination =~ ^[0-9]+$ ]]; then
+  dispatch "hl.dsp.window.move({workspace = \"$destination\", window = \"address:$address\", follow = false})" || exec "$@"
+fi
+dispatch "hl.dsp.focus({window = \"address:$address\"})" || exec "$@"

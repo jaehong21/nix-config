@@ -29,6 +29,10 @@
     '';
   };
 
+  home.activation.launchHere = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run ${pkgs.bash}/bin/bash "${nixConfigDir}/home/desk1/launch-here" --install
+  '';
+
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = false;
