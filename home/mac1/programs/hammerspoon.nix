@@ -4,12 +4,12 @@
   home.file.".hammerspoon/init.lua".text = ''
     local english = "com.apple.keylayout.ABC"
     local araso = "com.nyttastudio.inputmethod.Araso"
-    -- hs.keycodes.currentSourceID()
 
+    -- Keep a global reference so Lua's garbage collector cannot stop the tap.
     -- Switch to English on a plain Escape while letting the original key event
     -- reach the focused app. Re-posting Escape from a hotkey callback re-enters
     -- the same hotkey and loops forever.
-    local escapeTap = hs.eventtap.new({ hs.eventtap.event.types.keyDown }, function(event)
+    escapeTap = hs.eventtap.new({ hs.eventtap.event.types.keyDown }, function(event)
       if event:getKeyCode() ~= hs.keycodes.map.escape then return false end
 
       local flags = event:getFlags()
