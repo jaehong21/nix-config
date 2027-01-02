@@ -32,25 +32,17 @@ in
         HostName = nodes.${name}.ipv6;
         User = "jaehong21";
         IdentitiesOnly = true;
+        HostKeyAlgorithms = "ssh-ed25519";
+        IdentityFile = if name == "nas1" then "~/.ssh/nas1.pem" else "~/.ssh/id_ed25519";
         UserKnownHostsFile = "${../../common/ssh/known_hosts}";
         StrictHostKeyChecking = "yes";
         UpdateHostKeys = false;
       }
       // lib.optionalAttrs (builtins.elem name servers) { SetEnv.TERM = "xterm-256color"; }
-      // (
-        if name == "nas1" then
-          {
-            IdentityFile = "~/.ssh/nas1.pem";
-            HostKeyAlgorithms = "ssh-ed25519";
-          }
-        else
-          {
-            IdentityFile = "~/.ssh/id_mldsa44_ed25519";
-            KexAlgorithms = "mlkem768x25519-sha256";
-            PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
-            HostKeyAlgorithms = "ssh-mldsa44-ed25519";
-          }
-      )
+      // lib.optionalAttrs (name != "nas1") {
+        KexAlgorithms = "mlkem768x25519-sha256";
+        PubkeyAcceptedAlgorithms = "ssh-ed25519";
+      }
     );
   };
 
