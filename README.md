@@ -108,6 +108,6 @@ The mesh addresses are `10.77.0.41/32` and `fd77::41/128` via `oracle2`.
 Home Manager wraps the regular T3 Code and OpenBot menu entries on desk1.
 Launching an existing window focuses it on the same monitor or moves it
 to the active workspace when it is on another monitor (including VNC).
-Links, direct AppImage calls, OpenBot X11 and browsers keep their normal behavior.
+Links, direct AppImage calls and browsers keep their normal behavior.
 If an app install or update replaces its desktop entry, run
 `bash ~/.config/nix-config/home/desk1/launch-here --install` or `nh home switch`.
